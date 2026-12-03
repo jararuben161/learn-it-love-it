@@ -1,0 +1,82 @@
+<%# LADO: AMBOS - las etiquetas de EJS las ejecuta el SERVIDOR; el HTML y el script los usa el NAVEGADOR %>
+<!DOCTYPE html>
+<!-- La línea de arriba le avisa al navegador que esto es una página HTML moderna -->
+<!-- Abro la página y digo que está en español -->
+<html lang="es">
+<!-- Abro la cabecera: datos de la página que no se ven -->
+<head>
+  <!-- Uso letras con tildes y ñ -->
+  <meta charset="UTF-8">
+  <!-- Hago que se vea bien en el celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Pongo el nombre que sale en la pestaña -->
+  <title>Learn It, Love It</title>
+  <!-- Traigo el archivo de colores y diseño -->
+  <link rel="stylesheet" href="/css/style.css">
+<!-- Cierro la cabecera -->
+</head>
+<!-- Abro el cuerpo: lo que se ve en pantalla -->
+<body>
+  <!-- Abro una caja central para el contenido -->
+  <main class="contenedor">
+    <!-- Escribo el título grande -->
+    <h1>Learn It, Love It</h1>
+
+    <!-- Abro un formulario: al enviarlo, manda los datos a /temas con POST -->
+    <form action="/temas" method="POST">
+      <!-- Pongo un cuadro para escribir el título, obligatorio y de máximo 100 letras -->
+      <input type="text" name="titulo" placeholder="Nuevo tema" required maxlength="100">
+      <!-- Pongo el botón que envía el formulario -->
+      <button type="submit">Agregar tema</button>
+    <!-- Cierro el formulario -->
+    </form>
+
+    <!-- Pregunto: la cantidad de temas es cero? -->
+    <% if (temas.length === 0) { %>
+      <!-- Si es cero, muestro un mensaje -->
+      <p>Todavía no hay temas. ¡Agrega el primero!</p>
+    <!-- Termino la pregunta -->
+    <% } %>
+
+    <!-- Abro la lista donde van las tarjetas -->
+    <ul>
+      <!-- Empiezo a contar desde la posición 0 -->
+      <% let i = 0; %>
+
+      <!-- Mientras todavía queden temas por dibujar, repito -->
+      <% while (i < temas.length) { %>
+
+        <!-- Saco de la lista el tema que está en la posición i -->
+        <% const tema = temas[i]; %>
+
+        <!-- Abro una tarjeta y le pego el número de su tema -->
+        <li data-id="<%= tema.id %>">
+          <!-- Pongo el botón de votar -->
+          <button class="btn-votar">👍</button>
+          <!-- Pongo el título como enlace que lleva a la página de ese tema -->
+          <a href="/temas/<%= tema.id %>" class="titulo"><%= tema.titulo %></a>
+          <!-- Escribo la cantidad de votos -->
+          (<span class="votos"><%= tema.votos %></span> votos)
+          <!-- Pongo el botón de editar -->
+          <button class="btn-editar">Editar</button>
+          <!-- Pongo el botón de eliminar -->
+          <button class="btn-eliminar">Eliminar</button>
+        <!-- Cierro la tarjeta -->
+        </li>
+
+        <!-- Paso a la siguiente posición -->
+        <% i = i + 1; %>
+
+      <!-- Vuelvo a preguntar si quedan temas -->
+      <% } %>
+    <!-- Cierro la lista -->
+    </ul>
+  <!-- Cierro la caja central -->
+  </main>
+
+  <!-- Cargo el archivo que hace funcionar los botones -->
+  <script src="/js/temas.js"></script>
+<!-- Cierro el cuerpo -->
+</body>
+<!-- Cierro la página -->
+</html>

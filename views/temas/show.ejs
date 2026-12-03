@@ -1,0 +1,88 @@
+<%# LADO: AMBOS - las etiquetas de EJS las ejecuta el SERVIDOR; el HTML y el script los usa el NAVEGADOR %>
+<!DOCTYPE html>
+<!-- La línea de arriba le avisa al navegador que esto es una página HTML moderna -->
+<!-- Abro la página y digo que está en español -->
+<html lang="es">
+<!-- Abro la cabecera: datos de la página que no se ven -->
+<head>
+  <!-- Uso letras con tildes y ñ -->
+  <meta charset="UTF-8">
+  <!-- Hago que se vea bien en el celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Pongo como nombre de la pestaña el título del tema -->
+  <title><%= tema.titulo %></title>
+  <!-- Traigo el archivo de colores y diseño -->
+  <link rel="stylesheet" href="/css/style.css">
+<!-- Cierro la cabecera -->
+</head>
+<!-- Abro el cuerpo: lo que se ve en pantalla -->
+<body>
+  <!-- Abro una caja central para el contenido -->
+  <main class="contenedor">
+    <!-- Pongo un enlace para volver a la lista de temas -->
+    <a href="/temas">← Volver a los temas</a>
+    <!-- Escribo el título del tema como título grande -->
+    <h1><%= tema.titulo %></h1>
+    <!-- Escribo los votos del tema -->
+    <p>(<%= tema.votos %> votos)</p>
+
+    <!-- Abro un formulario: al enviarlo, manda los datos a /temas/ID/enlaces con POST -->
+    <form action="/temas/<%= tema.id %>/enlaces" method="POST">
+      <!-- Pongo un cuadro para el título del enlace, obligatorio y de máximo 100 letras -->
+      <input type="text" name="titulo" placeholder="Título del enlace" required maxlength="100">
+      <!-- Pongo un cuadro para la dirección web, obligatorio y de máximo 300 letras -->
+      <input type="text" name="url" placeholder="https://..." required maxlength="300">
+      <!-- Pongo el botón que envía el formulario -->
+      <button type="submit">Agregar enlace</button>
+    <!-- Cierro el formulario -->
+    </form>
+
+    <!-- Pregunto: la cantidad de enlaces es cero? -->
+    <% if (enlaces.length === 0) { %>
+      <!-- Si es cero, muestro un mensaje -->
+      <p>Todavía no hay enlaces en este tema.</p>
+    <!-- Termino la pregunta -->
+    <% } %>
+
+    <!-- Abro la lista donde van las tarjetas -->
+    <ul>
+      <!-- Empiezo a contar desde la posición 0 -->
+      <% let i = 0; %>
+
+      <!-- Mientras todavía queden enlaces por dibujar, repito -->
+      <% while (i < enlaces.length) { %>
+
+        <!-- Saco de la lista el enlace que está en la posición i -->
+        <% const enlace = enlaces[i]; %>
+
+        <!-- Abro una tarjeta y le pego el número de su enlace -->
+        <li data-id="<%= enlace.id %>">
+          <!-- Pongo el botón de votar -->
+          <button class="btn-votar">👍</button>
+          <!-- Pongo el título como enlace que abre la dirección web en otra pestaña -->
+          <a href="<%= enlace.url %>" target="_blank" rel="noopener noreferrer"><%= enlace.titulo %></a>
+          <!-- Escribo la cantidad de votos -->
+          (<span class="votos"><%= enlace.votos %></span> votos)
+          <!-- Pongo el botón de editar -->
+          <button class="btn-editar-enlace">Editar</button>
+          <!-- Pongo el botón de eliminar -->
+          <button class="btn-eliminar-enlace">Eliminar</button>
+        <!-- Cierro la tarjeta -->
+        </li>
+
+        <!-- Paso a la siguiente posición -->
+        <% i = i + 1; %>
+
+      <!-- Vuelvo a preguntar si quedan enlaces -->
+      <% } %>
+    <!-- Cierro la lista -->
+    </ul>
+  <!-- Cierro la caja central -->
+  </main>
+
+  <!-- Cargo el archivo que hace funcionar los botones de los enlaces -->
+  <script src="/js/enlaces.js"></script>
+<!-- Cierro el cuerpo -->
+</body>
+<!-- Cierro la página -->
+</html>
